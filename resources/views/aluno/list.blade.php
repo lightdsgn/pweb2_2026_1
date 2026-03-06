@@ -17,7 +17,8 @@
         </a>
       </div>
 
-      <form action="" method="GET">
+      <form action="{{route('aluno.search')}}" method="post">
+        @csrf
         <div class="row g-3 align-items-end mb-4">
 
           <div class="col-md-3">
@@ -63,6 +64,15 @@
                 <td class="fw-semibold">{{$item->nome}}</td>
                 <td>{{$item->cpf}}</td>
                 <td>{{$item->telefone}}</td>
+                <td><a href="{{route('aluno.edit',$item->id)}}" class="btn btn-warning btn-sm">Editar</a></td>
+                <td>
+                  <form action="{{route('aluno.destroy', $item->id)}}" method="POST" class="d-inline">
+                    @csrf
+                    @method('DELETE')
+                    <button type="submit" class="btn btn-danger btn-sm" onclick="return confirm('Deseja realmente excluir este aluno?')">Excluir</button>
+                  </form>
+                </td>
+  
               </tr>
             @empty
               <tr>
